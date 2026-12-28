@@ -38,9 +38,13 @@ The implemented FastAPI routes are grouped as follows (see the interactive
 | `/visits` | Visit creation and scheduling records. |
 | `/waiting-list` | Waiting-list retrieval and updates. |
 | `/workflow/run` | Submit a customer request to the LangGraph workflow. |
-| `/workflow/pending` | Retrieve workflows waiting for human review. |
-| `/human-review` | Approve or reject a pending human-review step. |
-| `/logs` | Inspect application/agent logs. |
+| `/calls/simulate` | Simulate a keypad/call response. |
+| `/workflow/pending` | Retrieve a workflow waiting for human review. |
+| `/workflow/approve` | Approve or reject and resume a pending workflow. |
+| `/schedule/tomorrow` | Retrieve the schedule view. |
+| `/human-review` | List human-review records. |
+| `/logs` | Inspect transcript, detail and decision logs. |
+| `/rag/query` | Query the FAQ retrieval workflow. |
 | `/voice` | Serve the browser voice/text interface. |
 
 The browser UI calls the FastAPI service. The workflow invokes the Calling,
