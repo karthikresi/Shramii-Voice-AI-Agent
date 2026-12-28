@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shramii Browser Voice Assistant</title>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, sans-serif; }
+    body { margin: 0; padding: 1.5rem; background: #f5f8fc; color: #17233b; }
+    main { max-width: 760px; margin: auto; padding: 1.5rem; background: white; border-radius: 1rem; box-shadow: 0 8px 28px #17233b14; }
+    h1 { margin-top: 0; }
+    label { display: block; margin: 1rem 0 .35rem; font-weight: 650; }
+    select, input, textarea, button { box-sizing: border-box; width: 100%; padding: .8rem; border: 1px solid #bdc9db; border-radius: .6rem; font: inherit; }
+    textarea { min-height: 120px; resize: vertical; }
+    button { width: auto; border: 0; background: #185adb; color: white; font-weight: 700; cursor: pointer; }
+    button:disabled { opacity: .5; cursor: not-allowed; }
+    .actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
+    .secondary { background: #e8eef8; color: #17233b; }
+    .status { min-height: 1.5rem; margin: .8rem 0; font-weight: 650; }
+    .note { color: #526179; font-size: .95rem; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #f1f4f9; padding: 1rem; border-radius: .6rem; }
+    #progress li[data-state="done"] { color: #14763b; }
+    #progress li[data-state="active"] { color: #185adb; font-weight: 700; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Shramii browser voice assistant</h1>
+  <p class="note">This uses your browser's speech recognition and speech synthesis where supported. It does not place telephone calls. If microphone speech recognition is unavailable, type the request below.</p>
+
+  <label for="customer">Customer</label>
+  <select id="customer">
+    <option value="">Loading customers…</option>
+  </select>
+  <p id="customerStatus" class="note" role="status"></p>
+
+  <div class="actions">
+    <button id="start" type="button">Start microphone</button>
+    <button id="stop" type="button" class="secondary" disabled>Stop listening</button>
+  </div>
+  <p id="recordingStatus" class="status" role="status" aria-live="polite">Microphone is idle.</p>
+
+  <label for="transcript">Transcription / request</label>
+  <textarea id="transcript" placeholder="Example: My washing machine is not draining. Please visit in the morning."></textarea>
+  <div class="actions">
+    <button id="run" type="button">Send to repair agents</button>
+    <button id="clear" type="button" class="secondary">Clear</button>
+  </div>
+
+  <h2>Agent progress</h2>
+  <ol id="progress"><li>Waiting for a customer request</li></ol>
+  <p id="resultStatus" class="status" role="status" aria-live="polite"></p>
+  <pre id="result" aria-live="polite">No request sent yet.</pre>
+  <div id="approval" class="actions" hidden>
+    <button id="approve" type="button">Approve human review</button>
+    <button id="reject" type="button" class="secondary">Reject human review</button>
+  </div>
+  <div class="actions">
+    <button id="speak" type="button" class="secondary" disabled>Speak last response</button>
+  </div>
+</main>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const customer = $("customer");
+  const transcript = $("transcript");
+  const recognitionType = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const recognition = recognitionType ? new recognitionType() : null;
+  let latestResponse = "";
+  let pendingApproval = false;
+  let activeThreadId = "";
+
+  if (recognition) {
+    recognition.lang = navigator.language || "en-IN";
+    recognition.interimResults = true;
+    recognition.continuous = false;
+    recognition.onstart = () => {
+      $("recordingStatus").textContent = "Recording/listening… speak now.";
+      $("start").disabled = true;
+      $("stop").disabled = false;
+    };
+    recognition.onresult = (event) => {
+      let finalText = "";
+      let interimText = "";
+      for (let i = event.resultIndex; i < event.results.length; i++) {
+        const text = event.results[i][0].transcript;
+        if (event.results[i].isFinal) finalText += text;
+        else interimText += text;
+      }
+      if (finalText) transcript.value = `${transcript.value} ${finalText}`.trim();
+      $("recordingStatus").textContent = finalText
+        ? "Transcription ready. Review it, then send it to the agents."
+        : `Listening… ${interimText}`;
+    };
+    recognition.onerror = (event) => {
+      $("recordingStatus").textContent = `Microphone error: ${event.error}. You can type the request instead.`;
+      $("start").disabled = false;
+      $("stop").disabled = true;
+    };
+    recognition.onend = () => {
+      $("start").disabled = false;
+      $("stop").disabled = true;
+      if ($("recordingStatus").textContent.startsWith("Recording/listening")) {
+        $("recordingStatus").textContent = "Listening stopped. Review the transcription.";
+      }
+    };
+  } else {
+    $("start").disabled = true;
+    $("stop").disabled = true;
+    $("recordingStatus").textContent = "Browser speech recognition is unsupported here. Type the request in the text box.";
+  }
+
+  $("start").addEventListener("click", () => {
+    if (recognition) recognition.start();
+  });
+  $("stop").addEventListener("click", () => recognition && recognition.stop());
+  $("clear").addEventListener("click", () => {
+    transcript.value = "";
+    $("result").textContent = "No request sent yet.";
+    $("resultStatus").textContent = "";
+    $("progress").innerHTML = "<li>Waiting for a customer request</li>";
+  });
+
+  async function loadCustomers() {
+    try {
+      const response = await fetch("/customers");
+      if (!response.ok) throw new Error(`Customer lookup failed (${response.status})`);
+      const rows = await response.json();
+      customer.replaceChildren();
+      for (const row of rows) {
+        const option = document.createElement("option");
+        option.value = row.id;
+        option.textContent = `${row.name} (${row.id})`;
+        customer.append(option);
+      }
+      $("customerStatus").textContent = rows.length
+        ? `${rows.length} customers loaded from the active data source.`
+        : "No customers found. Add one through the API before starting a request.";
+      await checkPendingApproval();
+    } catch (error) {
+      customer.replaceChildren();
+      const option = document.createElement("option");
+      option.value = "";
+      option.textContent = "Customer list unavailable";
+      customer.append(option);
+      $("customerStatus").textContent = `${error.message}. Database access is required.`;
+    }
+  }
+
+  async function checkPendingApproval() {
+    if (!customer.value) return;
+    activeThreadId = localStorage.getItem(`shramii-thread-${customer.value}`)
+      || `shramii-${customer.value}`;
+    const params = new URLSearchParams({
+      customer_id: customer.value,
+      thread_id: activeThreadId,
+    });
+    try {
+      const response = await fetch(`/workflow/pending?${params}`);
+      if (!response.ok) return;
+      const data = await response.json();
+      if (!data.pending) return;
+      pendingApproval = true;
+      $("approval").hidden = false;
+      showProgress(data.agent_progress);
+      latestResponse = data.interrupt?.reason || "This request needs human review.";
+      $("result").textContent = JSON.stringify(data, null, 2);
+      $("resultStatus").textContent = "Restored a pending checkpoint. Approve or reject to resume.";
+      $("speak").disabled = !("speechSynthesis" in window);
+    } catch (_) {
+      $("resultStatus").textContent = "Pending approval status is unavailable.";
+    }
+  }
+
+  function showProgress(items) {
+    const labels = {
+      calling: "Call intake and customer status",
+      detail: "Repair detail extraction",
+      detail_skipped: "Repair details skipped by routing",
+      decision: "Scheduling and decision",
+      human_approval: "Paused for human approval",
+      human_approval_pending: "Human approval required",
+      persist: "MongoDB decision log",
+    };
+    $("progress").replaceChildren(...(items || []).map((item) => {
+      const li = document.createElement("li");
+      li.textContent = labels[item] || item;
+      li.dataset.state = "done";
+      return li;
+    }));
+  }
+
+  function applyResult(data) {
+    showProgress(data.agent_progress);
+    pendingApproval = Boolean(data.__interrupt__);
+    $("approval").hidden = !pendingApproval;
+    const decision = data.decision || {};
+    latestResponse = data.__interrupt__
+      ? "This request needs human review before it can continue."
+      : (decision.reason || data.call_result?.explanation || "Request processed.");
+    $("result").textContent = JSON.stringify(data, null, 2);
+    $("resultStatus").textContent = pendingApproval
+      ? "Workflow paused and checkpointed. Approve or reject to resume."
+      : `Completed. Extraction source: ${data.extraction_source || "not reported"}.`;
+    $("speak").disabled = !("speechSynthesis" in window);
+    $("recordingStatus").textContent = "Transcription submitted to the existing agent workflow.";
+  }
+
+  async function sendRequest(path, body) {
+    $("resultStatus").textContent = "Running Call Intake → Repair Details → Scheduling…";
+    $("approval").hidden = true;
+    try {
+      const response = await fetch(path, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.detail || `Request failed (${response.status})`);
+      applyResult(data);
+    } catch (error) {
+      $("resultStatus").textContent = `Request failed: ${error.message}`;
+    }
+  }
+
+  $("run").addEventListener("click", () => {
+    if (!customer.value) {
+      $("resultStatus").textContent = "Select a customer before sending the request.";
+      return;
+    }
+    if (!transcript.value.trim()) {
+      $("resultStatus").textContent = "Speak or type a repair request first.";
+      return;
+    }
+    activeThreadId = localStorage.getItem(`shramii-thread-${customer.value}`)
+      || `shramii-${customer.value}`;
+    localStorage.setItem(`shramii-thread-${customer.value}`, activeThreadId);
+    sendRequest("/workflow/run", {
+      customer_id: customer.value,
+      call_response: "1",
+      detail_text: transcript.value.trim(),
+      thread_id: activeThreadId,
+    });
+  });
+
+  async function answerApproval(approved) {
+    if (!pendingApproval) return;
+    await sendRequest("/workflow/approve", {
+      customer_id: customer.value,
+      approved,
+      thread_id: activeThreadId || `shramii-${customer.value}`,
+    });
+  }
+  $("approve").addEventListener("click", () => answerApproval(true));
+  $("reject").addEventListener("click", () => answerApproval(false));
+  customer.addEventListener("change", checkPendingApproval);
+
+  $("speak").addEventListener("click", () => {
+    if (latestResponse && "speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(new SpeechSynthesisUtterance(latestResponse));
+    }
+  });
+
+  loadCustomers();
+})();
+</script>
+</body>
+</html>

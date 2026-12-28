@@ -1,0 +1,12 @@
+[
+  {"id":"CUST-001","name":"Asha Sharma","phone":"+910000000001","do_not_call":false},
+  {"id":"CUST-002","name":"Ravi Kumar","phone":"+910000000002","do_not_call":false},
+  {"id":"CUST-003","name":"Meera Singh","phone":"+910000000003","do_not_call":false},
+  {"id":"CUST-004","name":"Arjun Patel","phone":"+910000000004","do_not_call":false},
+  {"id":"CUST-005","name":"Priya Nair","phone":"+910000000005","do_not_call":false},
+  {"id":"CUST-006","name":"Vikram Rao","phone":"+910000000006","do_not_call":false},
+  {"id":"CUST-007","name":"Neha Gupta","phone":"+910000000007","do_not_call":false},
+  {"id":"CUST-008","name":"Imran Khan","phone":"+910000000008","do_not_call":false},
+  {"id":"CUST-009","name":"Sonal Mehta","phone":"+910000000009","do_not_call":false},
+  {"id":"CUST-010","name":"Kiran Das","phone":"+910000000010","do_not_call":false}
+]

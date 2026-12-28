@@ -1,0 +1,5 @@
+[
+  {"id":"TECH-001","name":"Rahul","skills":["washing_machine","refrigerator","dishwasher"],"available":true},
+  {"id":"TECH-002","name":"Fatima","skills":["washing_machine","refrigerator","microwave"],"available":true},
+  {"id":"TECH-003","name":"Suresh","skills":["dishwasher","air_conditioner","refrigerator"],"available":true}
+]

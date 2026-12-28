@@ -1,0 +1,6 @@
+[
+  {"id":"WAIT-001","customer_id":"CUST-011","name":"Tanvi Joshi","appliance":"washing_machine","preferred_slot":"Morning","urgency":"normal","eligible":true},
+  {"id":"WAIT-002","customer_id":"CUST-012","name":"Mohit Jain","appliance":"refrigerator","preferred_slot":"Afternoon","urgency":"normal","eligible":true},
+  {"id":"WAIT-003","customer_id":"CUST-013","name":"Lakshmi Iyer","appliance":"air_conditioner","preferred_slot":"Evening","urgency":"high","eligible":true},
+  {"id":"WAIT-004","customer_id":"CUST-014","name":"Dev Malhotra","appliance":"dishwasher","preferred_slot":"Morning","urgency":"normal","eligible":true}
+]

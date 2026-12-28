@@ -1,0 +1,10 @@
+{"input":"I confirm my appointment","structured_output":{"intent":"confirmed","language":"English"}}
+{"input":"Mera appointment confirm hai","structured_output":{"intent":"confirmed","language":"Hindi"}}
+{"input":"Please cancel my appointment","structured_output":{"intent":"cancelled","language":"English"}}
+{"input":"Meri appointment radd kar dijiye","structured_output":{"intent":"cancelled","language":"Hindi"}}
+{"input":"I need to reschedule to another time","structured_output":{"intent":"reschedule_requested","language":"English"}}
+{"input":"Mujhe dusre samay par appointment chahiye","structured_output":{"intent":"reschedule_requested","language":"Hindi"}}
+{"input":"Come sometime after lunch, maybe","structured_output":{"intent":"detail_collection","preferred_time":null,"ambiguous_fields":["preferred_time"],"language":"English"}}
+{"input":"My washing machine is not draining water","structured_output":{"intent":"detail_collection","appliance":"washing machine","problem":"Not draining water","language":"English"}}
+{"input":"The refrigerator is not cooling","structured_output":{"intent":"detail_collection","appliance":"refrigerator","problem":"Not cooling","language":"English"}}
+{"input":"There is a burning smell coming from my appliance","structured_output":{"intent":"detail_collection","urgency":"urgent","dangerous":true,"human_review_required":true,"language":"English"}}

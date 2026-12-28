@@ -1,0 +1,12 @@
+[
+  {"id":"VIS-001","customer_id":"CUST-001","technician_id":"TECH-001","start":"2026-12-28T09:00:00+05:30","end":"2026-12-28T10:00:00+05:30","status":"scheduled","slot":"Morning","appliance":"washing_machine","urgency":"normal"},
+  {"id":"VIS-002","customer_id":"CUST-002","technician_id":"TECH-002","start":"2026-12-28T09:00:00+05:30","end":"2026-12-28T10:00:00+05:30","status":"scheduled","slot":"Morning","appliance":"refrigerator","urgency":"normal"},
+  {"id":"VIS-003","customer_id":"CUST-003","technician_id":"TECH-003","start":"2026-12-28T09:00:00+05:30","end":"2026-12-28T10:00:00+05:30","status":"scheduled","slot":"Morning","appliance":"air_conditioner","urgency":"normal"},
+  {"id":"VIS-004","customer_id":"CUST-004","technician_id":"TECH-001","start":"2026-12-28T11:00:00+05:30","end":"2026-12-28T12:00:00+05:30","status":"scheduled","slot":"Late Morning","appliance":"dishwasher","urgency":"normal"},
+  {"id":"VIS-005","customer_id":"CUST-005","technician_id":"TECH-002","start":"2026-12-28T11:00:00+05:30","end":"2026-12-28T12:00:00+05:30","status":"scheduled","slot":"Late Morning","appliance":"washing_machine","urgency":"normal"},
+  {"id":"VIS-006","customer_id":"CUST-006","technician_id":"TECH-003","start":"2026-12-28T13:00:00+05:30","end":"2026-12-28T14:00:00+05:30","status":"scheduled","slot":"Afternoon","appliance":"refrigerator","urgency":"normal"},
+  {"id":"VIS-007","customer_id":"CUST-007","technician_id":"TECH-001","start":"2026-12-28T13:00:00+05:30","end":"2026-12-28T14:00:00+05:30","status":"scheduled","slot":"Afternoon","appliance":"washing_machine","urgency":"normal"},
+  {"id":"VIS-008","customer_id":"CUST-008","technician_id":"TECH-002","start":"2026-12-28T15:00:00+05:30","end":"2026-12-28T16:00:00+05:30","status":"scheduled","slot":"Evening","appliance":"microwave","urgency":"normal"},
+  {"id":"VIS-009","customer_id":"CUST-009","technician_id":"TECH-003","start":"2026-12-28T15:00:00+05:30","end":"2026-12-28T16:00:00+05:30","status":"scheduled","slot":"Evening","appliance":"air_conditioner","urgency":"normal"},
+  {"id":"VIS-010","customer_id":"CUST-010","technician_id":"TECH-001","start":"2026-12-28T17:00:00+05:30","end":"2026-12-28T18:00:00+05:30","status":"scheduled","slot":"Evening","appliance":"refrigerator","urgency":"normal"}
+]
