@@ -50,3 +50,26 @@ Scheduling and returns the extraction source plus a decision. Ambiguous requests
 interrupt for approval; unsafe appliance symptoms are escalated. The complete
 scenario suite uses explicit mock business data, while separate Neon tests above
 exercise the real SQL adapter.
+
+
+## Required assignment scenarios
+
+The eight required scenarios are implemented in
+`tests/test_scenarios.py`. Their expected outcomes are:
+
+| # | Input / scenario | Expected result verified by test |
+|---|---|---|
+| 1 | Customer presses invalid key `7` | `invalid_response` is recorded; visit status is invalid. |
+| 2 | Customer does not answer | `no_answer` is recorded. |
+| 3 | Customer presses `1`, then says they will not be home | Appointment is changed to `cancelled`. |
+| 4 | Customer says “Come sometime after lunch, maybe” | Preferred time remains unset and is marked ambiguous. |
+| 5 | Customer requests an occupied slot | Decision is `alternative_needed`; the occupied slot is not double-booked. |
+| 6 | Customer reports a burning smell | Decision requires human review and is escalated as unsafe. |
+| 7 | Customer asks for a repair cost not available in the FAQ | Agent reports that the price is unavailable and directs the request to human review. |
+| 8 | Customer says “Do not call me again” | `do_not_call` is recorded and the customer's opt-out flag is set. |
+
+These are automated scenario tests using isolated mock business data. They
+demonstrate expected behavior; they are not evidence of live telephony calls.
+The JSONL file at
+`training_data/repair_conversations.jsonl` contains 10 bilingual evaluation
+examples. It is sample/evaluation data, not a claim that a model was fine-tuned.
