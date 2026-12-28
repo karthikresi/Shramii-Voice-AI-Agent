@@ -31,8 +31,9 @@
   MongoDB as `mock`.
 - OpenAI calls are disabled pending quota recovery. Detail collection reports
   `deterministic_fallback`; Chroma uses deterministic local embeddings.
-- LangSmith tracing is gated off until a corrected key/organization is
-  explicitly authorized.
+- LangSmith workflow runs appeared during final verification. The evidence
+  still needs a final check that one screenshot shows a successful run and
+  another shows a genuinely failed run.
 - Browser speech recognition depends on browser support and microphone
   permission; typed input is the fallback.
 
@@ -40,11 +41,11 @@
 
 - OpenAI structured extraction and OpenAI embeddings: previous requests returned
   `OpenAIRateLimitError`; no further paid requests were made for this completion.
-- LangSmith: previous requests returned HTTP 403 Forbidden. The code does not
-  fabricate traces and tracing stays disabled until authorization is fixed.
+- The successful and failed LangSmith trace screenshots have not been
+  independently reviewed in this chat; confirm both statuses before submission.
 - Microphone recognition was not tested with an actual device/browser permission.
-- Real telephone integration and the submitted three-minute demo video remain
-  external/manual requirements.
+- Real telephone integration is not implemented; the browser simulation is the
+  delivered interface.
 
 ## Demo
 
@@ -52,3 +53,12 @@ Launch FastAPI and Streamlit using the commands in [README.md](../README.md).
 Click **Open voice console**, select a sample customer, speak or type a repair
 request, submit it, show the three agents and decision, then use **Speak last
 response**. The app is a browser voice/text simulation, not a phone assistant.
+
+
+## Submission evidence
+
+- Repository: https://github.com/karthikresi/Shramii-Voice-AI-Agent
+- Three-minute demo: https://drive.google.com/file/d/1xTSm3e6o8CGkWBC2s49XJ3t3VbNmBoMp/view?usp=sharing
+- LangSmith: workflow runs were observed during final verification. Attach one
+  successful and one genuinely failed trace screenshot (or disclose the
+  limitation if a failed run cannot be produced).
