@@ -37,7 +37,9 @@ which integrations are live, mocked, or using fallback.”
 **2:20–3:00 — Supporting features and limitations**
 
 Return to the Streamlit tab and show the RAG panel, waiting list, and health
-integration labels. State that OpenAI is disabled after a rate limit, LangSmith
-is disabled after HTTP 403, and deterministic/local fallbacks are active.
+integration labels. State that OpenAI extraction is disabled after a rate limit and deterministic
+local fallbacks are active. LangSmith workflow runs were observed during final
+verification; show trace screenshots only if you have confirmed one successful
+and one genuinely failed run.
 
-Do not claim real telephony, successful OpenAI extraction, or LangSmith traces.
+Do not claim real telephony or successful OpenAI extraction.
