@@ -10,9 +10,12 @@
 
 Repository: https://github.com/karthikresi/Shramii-Voice-AI-Agent
 
+Demo video: https://drive.google.com/file/d/1xTSm3e6o8CGkWBC2s49XJ3t3VbNmBoMp/view?usp=sharing
+
 ## 2. Three-Minute Demo Video
 
-- [ ] Show the Streamlit dashboard.
+- [x] Demo video recorded and uploaded to Google Drive.
+- [ ] Show the Streamlit dashboard in the recording.
 - [ ] Demonstrate a customer repair request through voice or text.
 - [ ] Show Calling, Detail Collection, and Decision workflow steps.
 - [ ] Demonstrate an ambiguous request and human approval.
@@ -22,14 +25,14 @@ Repository: https://github.com/karthikresi/Shramii-Voice-AI-Agent
 
 ## 3. LangSmith Traces
 
-- [ ] Resolve the LangSmith authorization issue.
-- [ ] Enable tracing only after verifying access.
-- [ ] Execute a normal repair-request workflow.
-- [ ] Execute a separate human-review workflow.
-- [ ] Verify both runs appear in LangSmith.
-- [ ] Save two genuine trace URLs or screenshots.
+- [x] LangSmith workflow runs appeared during final verification.
+- [ ] Confirm one run is marked successful and save its trace URL/screenshot.
+- [ ] Confirm a separate run is genuinely marked failed and save its trace URL/screenshot.
+- [ ] Attach both genuine trace screenshots or links to the submission.
 
-Do not submit fabricated trace evidence. If access remains unavailable, document the blocker and inform the evaluator.
+Do not treat an ordinary handled test case as a failed trace unless LangSmith
+actually marks the run as failed. Do not submit fabricated evidence. If a
+failed run cannot be produced, disclose that limitation to the evaluator.
 
 ## 4. Architecture and Integration
 
