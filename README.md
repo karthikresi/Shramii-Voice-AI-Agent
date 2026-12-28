@@ -73,11 +73,10 @@ deterministic token-hash embeddings when OpenAI is disabled; lexical retrieval
 is the fallback if Chroma is unavailable. No paid request is made unless
 `SHRAMII_OPENAI_ENABLED=true` and an API key is configured.
 
-LangSmith is disabled unless both `LANGSMITH_TRACING=true` and
-`SHRAMII_LANGSMITH_AUTHORIZED=true`. The existing configuration previously
-received HTTP 403 Forbidden. Only set the authorization gate after replacing
-or correcting the external key/organization permissions and independently
-verifying access. No trace success is assumed.
+LangSmith tracing was enabled during final verification and workflow runs
+appeared in the LangSmith project. The submission evidence should include
+screenshots of one successful run and one failed run, with each run's status
+and trace details visible. Keep the API key private; never commit `.env`.
 
 Keep `.env` private. `.env.example` contains placeholders only.
 
@@ -113,9 +112,22 @@ deletes only its unique test thread.
   production writes.
 - **MOCK/FALLBACK:** The root demo configuration uses JSON business records,
   in-memory Mongo records, deterministic extraction, and local Chroma embeddings.
-- **NOT VERIFIED:** Successful OpenAI extraction/embeddings (rate limit),
-  LangSmith tracing (HTTP 403), and browser microphone behavior on every browser.
+- **VERIFIED:** LangSmith received workflow runs during final verification.
+  Refer to the separately submitted screenshots for the exact successful and
+  failed run evidence.
+- **NOT VERIFIED:** Successful OpenAI extraction/embeddings (rate limit), and
+  browser microphone behavior on every browser.
 - **NOT IMPLEMENTED:** Real telephony, phone calls, or outbound SMS.
+
+## Demo Video
+
+[Watch the three-minute project demonstration](https://drive.google.com/file/d/1xTSm3e6o8CGkWBC2s49XJ3t3VbNmBoMp/view?usp=sharing)
+
+## Submission Evidence
+
+The LangSmith trace screenshots are provided separately with the assignment
+submission. They show the successful and failed workflow runs; the screenshots
+are evidence and are not embedded in this repository.
 
 See [assignment status](docs/assignment_status.md),
 [test results](docs/test_results.md), and
