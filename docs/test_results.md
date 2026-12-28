@@ -38,8 +38,9 @@ access, so a plain `pytest` run does not write to production databases.
 - OpenAI structured extraction previously returned `OpenAIRateLimitError`.
   Calls are disabled by default; deterministic extraction and local embeddings
   are active. No repeat paid request was made for this completion.
-- LangSmith previously returned HTTP 403 Forbidden. Tracing is disabled unless
-  an API key is configured and the explicit authorization gate is enabled.
+- LangSmith workflow runs appeared during final verification. Confirm the
+  successful and failed run statuses from the actual LangSmith trace pages
+  before treating both required trace artifacts as complete.
 - Atlas insert/readback through the three agent paths was previously verified.
   The current root configuration uses mock mode to avoid new production writes.
 
