@@ -120,3 +120,12 @@ deletes only its unique test thread.
 See [assignment status](docs/assignment_status.md),
 [test results](docs/test_results.md), and
 [the three-minute demo script](docs/demo_script.md).
+
+## Submission Documents
+
+- [Workflow Flow Diagram](docs/flow_diagram.md)
+- [Integration Architecture](docs/integration_architecture.md)
+- [Test Results](docs/test_results.md)
+- [Evaluation JSONL Samples](training_data/repair_conversations.jsonl)
+- [Three-Minute Demo Script](docs/demo_script.md)
+- [Final Submission Checklist](docs/submission_checklist.md)
